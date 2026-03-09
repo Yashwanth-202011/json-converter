@@ -1,0 +1,12 @@
+{
+    "content": [
+        {
+            "id": 1,
+            "text": "Waves associated with moving particles are called matter waves."
+        },
+        {
+            "id": 2,
+            "text": "The wavelength 'λ' of a de-Broglie wave associated with particle of mass 'm' moving with velocity 'v' is\n$\\lambda = \\frac{h}{mv}$"
+        }
+    ]
+}
