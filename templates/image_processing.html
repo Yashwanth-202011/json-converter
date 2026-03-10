@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>PDF Image Extractor</title>
+
+    <!-- MathJax rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* Modern Premium Design System */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --premium-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--premium-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-links {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .nav-link:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: -0.025em;
+        }
+
+        .input-section {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--card-shadow);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .drop-zone {
+            padding: 20px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #64748b;
+            font-size: 14px;
+            margin-right: 12px;
+            flex-grow: 1;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+            color: var(--primary-dark);
+        }
+
+        #pages-input {
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            width: 150px;
+            outline: none;
+        }
+
+        #pages-input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Tabs for different views */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+            justify-content: center;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Results Display */
+        #rendered-view {
+            display: grid;
+            gap: 16px;
+        }
+
+        .formula-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            border-left: 6px solid #cbd5e1;
+            /* Default/Text */
+            box-shadow: var(--card-shadow);
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .formula-card.type-image {
+            border-left-color: #f59e0b;
+            /* Amber for images */
+            background: #fffbeb;
+        }
+
+        .formula-card:hover {
+            transform: translateX(4px);
+        }
+
+        .formula-card .type-label {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+
+        .formula-card .content {
+            font-size: 18px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #json-console {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 16px;
+            max-height: 500px;
+            overflow: auto;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            margin: 0;
+            text-align: left;
+        }
+
+        #download-btn,
+        #copy-btn {
+            background-color: #10b981;
+        }
+
+        #download-btn:hover,
+        #copy-btn:hover {
+            background-color: #059669;
+        }
+
+        #message {
+            margin-top: 16px;
+            font-weight: 500;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="nav-links">
+            <a href="/" class="nav-link">← Back to Text Converter</a>
+        </div>
+
+        <h2>PDF Image Extractor</h2>
+
+        <div class="input-section">
+            <p style="color: #6b7280; margin-bottom: 20px;">Upload a PDF file to extract all images into JSON or view
+                them below.</p>
+            <form id="convert-form" method="post" enctype="multipart/form-data">
+                <div class="controls">
+                    <div id="drop-zone" class="drop-zone">
+                        <span id="drop-text">Click or drag & drop a .pdf file here</span>
+                        <input type="file" id="file-input" name="file_input" accept=".pdf" required>
+                    </div>
+                    <input type="text" id="pages-input" name="pages_input" placeholder="Pages (e.g. 1-3, 5)">
+                    <button id="convert-btn" type="submit">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        Extract Images
+                    </button>
+                    <button id="copy-btn" type="button" hidden>
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3">
+                            </path>
+                        </svg>
+                        Copy JSON
+                    </button>
+                </div>
+            </form>
+            <div id="message"></div>
+        </div>
+
+        <div id="results-section" hidden>
+            <div class="tabs">
+                <div id="tab-rendered" class="tab active">Image Gallery</div>
+                <div id="tab-raw" class="tab">Raw JSON</div>
+            </div>
+
+            <div id="rendered-view">
+                <!-- Cards will be injected here -->
+            </div>
+
+            <div id="raw-view" hidden>
+                <pre id="json-console"></pre>
+            </div>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <form id="download-form" method="post" action="/download" hidden>
+                    <input type="hidden" id="json-data" name="json_data">
+                    <button id="download-btn" type="submit">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download JSON File
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('convert-form');
+        const consoleArea = document.getElementById('json-console');
+        const renderedView = document.getElementById('rendered-view');
+        const rawView = document.getElementById('raw-view');
+        const downloadForm = document.getElementById('download-form');
+        const jsonDataInput = document.getElementById('json-data');
+        const copyBtn = document.getElementById('copy-btn');
+        const message = document.getElementById('message');
+        const resultsSection = document.getElementById('results-section');
+        const dropZone = document.getElementById('drop-zone');
+        const dropText = document.getElementById('drop-text');
+        const fileInput = document.getElementById('file-input');
+
+        // Drag and Drop Logic
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                dropText.textContent = `Selected: ${fileInput.files[0].name}`;
+            } else {
+                dropText.textContent = "Click or drag & drop a .pdf file here";
+            }
+        });
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+        });
+
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.name.endsWith('.pdf')) {
+                    fileInput.files = files;
+                    dropText.textContent = `Selected: ${file.name}`;
+                } else {
+                    message.textContent = 'Please drop a .pdf file.';
+                    message.style.color = '#ef4444';
+                    fileInput.value = '';
+                    dropText.textContent = "Click or drag & drop a .pdf file here";
+                }
+            }
+        }
+
+        // Tab switching logic
+        document.getElementById('tab-rendered').onclick = () => {
+            document.getElementById('tab-rendered').classList.add('active');
+            document.getElementById('tab-raw').classList.remove('active');
+            renderedView.hidden = false;
+            rawView.hidden = true;
+        };
+        document.getElementById('tab-raw').onclick = () => {
+            document.getElementById('tab-raw').classList.add('active');
+            document.getElementById('tab-rendered').classList.remove('active');
+            renderedView.hidden = true;
+            rawView.hidden = false;
+        };
+
+        async function convertText(data) {
+            try {
+                // Shared API endpoint for processing both text and pdfs
+                const resp = await fetch('http://127.0.0.1:8080/api/convert', {
+                    method: 'POST',
+                    body: data
+                });
+                const result = await resp.json();
+                if (!resp.ok) {
+                    throw new Error(result.error || `HTTP ${resp.status}`);
+                }
+                return result;
+            } catch (err) {
+                console.error('convertText error', err);
+                throw err;
+            }
+        }
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = `formula-card type-image`;
+
+            let contentHTML = `<div class="content">${item.text}</div>`;
+            if (item.data) {
+                contentHTML = `
+                    <div class="content"><strong>${item.text}</strong> (Page ${item.page})</div>
+                    <img src="data:image/png;base64,${item.data}" alt="${item.text}" class="image-preview">
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="type-label">Extracted Image</div>
+                ${contentHTML}
+            `;
+            return card;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            message.textContent = 'Extracting images from PDF...';
+            message.style.color = '#4f46e5';
+            resultsSection.hidden = true;
+
+            try {
+                const data = new FormData(form);
+                const result = await convertText(data);
+
+                // Raw JSON view
+                const pretty = JSON.stringify(result, null, 4);
+                consoleArea.textContent = pretty;
+                jsonDataInput.value = pretty;
+
+                // Rendered cards view
+                renderedView.innerHTML = '';
+                if (result.content && Array.isArray(result.content)) {
+                    if (result.content.length === 0) {
+                        message.textContent = 'No images found in the specified pages.';
+                        message.style.color = '#eab308'; // yellow
+                        return;
+                    }
+                    result.content.forEach(item => {
+                        renderedView.appendChild(createCard(item));
+                    });
+                } else {
+                    const info = document.createElement('div');
+                    info.className = 'formula-card';
+                    info.style.borderColor = '#ef4444';
+                    info.textContent = "Error: Invalid format returned from server.";
+                    renderedView.appendChild(info);
+                }
+
+                resultsSection.hidden = false;
+                downloadForm.hidden = false;
+                copyBtn.hidden = false;
+                message.textContent = `Success! Extracted ${result.content.length} images.`;
+                message.style.color = '#10b981';
+
+            } catch (err) {
+                console.error('Submit error:', err);
+                message.textContent = `Failed: ${err.message}`;
+                message.style.color = '#ef4444';
+            }
+        });
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(consoleArea.textContent);
+            const originalText = copyBtn.innerHTML;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.innerHTML = originalText, 2000);
+        });
+    </script>
+
+</body>
+
+</html>

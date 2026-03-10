@@ -4,8 +4,52 @@ import json
 import os
 import tempfile
 import re
+import base64
+import fitz
 
 app = Flask(__name__)
+
+def parse_pages(pages_str):
+    if not pages_str:
+        return None
+    pages = set()
+    for part in pages_str.split(','):
+        part = part.strip()
+        if '-' in part:
+            start, end = map(int, part.split('-'))
+            pages.update(range(start, end + 1))
+        else:
+            pages.add(int(part))
+    return sorted(list(pages))
+
+def extract_images_from_file(file_stream, filename, pages=None):
+    """Return images_list where images_list contains dicts with page,name,data(base64)"""
+    if filename.endswith(".pdf"):
+        pdf_bytes = file_stream.read()
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        images_list = []
+        for page_num in range(len(doc)):
+            if pages and (page_num + 1) not in pages:
+                continue
+            page = doc[page_num]
+            image_list = page.get_images(full=True)
+            for img_index, img in enumerate(image_list):
+                xref = img[0]
+                try:
+                    base_image = doc.extract_image(xref)
+                    image_bytes = base_image["image"]
+                    b64 = base64.b64encode(image_bytes).decode("utf-8")
+                    images_list.append({
+                        "page": page_num + 1,
+                        "index": img_index + 1,
+                        "name": f"Image_{page_num+1}_{img_index+1}",
+                        "data": b64,
+                    })
+                except Exception:
+                    pass
+        return images_list
+    else:
+        return []
 
 # Small model used only for classification/wrapping
 MODEL = "qwen2.5:0.5b"
@@ -122,8 +166,26 @@ def convert_text_to_json(text):
 def _process_conversion(req):
     text_input = req.form.get("text_input", "")
     file = req.files.get("file_input")
-    if file and file.filename.endswith(".txt"):
-        text_input = file.read().decode("utf-8")
+    
+    if file:
+        if file.filename.endswith(".txt"):
+            text_input = file.read().decode("utf-8")
+        elif file.filename.endswith(".pdf"):
+            pages_str = req.form.get("pages_input", "")
+            pages = parse_pages(pages_str)
+            images = extract_images_from_file(file, file.filename, pages)
+            
+            content = []
+            for i, img in enumerate(images):
+                content.append({
+                    "id": i + 1,
+                    "type": "image",
+                    "text": img["name"],
+                    "data": img["data"],
+                    "page": img["page"]
+                })
+            return {"content": content}
+
     if not text_input:
         return None
     return convert_text_to_json(text_input)
@@ -137,6 +199,16 @@ def index():
         if processed is not None:
             json_result = json.dumps(processed, indent=4, ensure_ascii=False)
     return render_template("index.html", json_result=json_result)
+
+
+@app.route("/images", methods=["GET", "POST"])
+def image_processing():
+    json_result = None
+    if request.method == "POST":
+        processed = _process_conversion(request)
+        if processed is not None:
+            json_result = json.dumps(processed, indent=4, ensure_ascii=False)
+    return render_template("image_processing.html", json_result=json_result)
 
 
 @app.route("/api/convert", methods=["POST", "OPTIONS"])

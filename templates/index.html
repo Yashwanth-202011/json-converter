@@ -7,211 +7,244 @@
     <!-- MathJax rendering -->
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-    /* Modern Premium Design System */
-    :root {
-    --primary: #6366f1;
-    --primary-dark: #4f46e5;
-    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    --glass-bg: rgba(255, 255, 255, 0.8);
-    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --premium-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    }
+    <style>
+        /* Modern Premium Design System */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --premium-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
 
-    body {
-    font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
-    margin: 0;
-    padding: 40px;
-    background: var(--bg-gradient);
-    min-height: 100vh;
-    color: #1f2937;
-    }
+        body {
+            font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: #1f2937;
+        }
 
-    .container {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    padding: 40px;
-    border-radius: 24px;
-    box-shadow: var(--premium-shadow);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--premium-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
 
-    h2 {
-    color: var(--primary);
-    font-weight: 800;
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-    text-align: center;
-    letter-spacing: -0.025em;
-    }
+        h2 {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: -0.025em;
+        }
 
-    .input-section {
-    background: white;
-    padding: 20px;
-    border-radius: 16px;
-    box-shadow: var(--card-shadow);
-    margin-bottom: 30px;
-    }
+        .input-section {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
 
-    textarea {
-    width: 100%;
-    height: 180px;
-    padding: 16px;
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
-    resize: vertical;
-    transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-sizing: border-box;
-    background: #f9fafb;
-    }
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            resize: vertical;
+            transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+            background: #f9fafb;
+        }
 
-    textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    background: white;
-    }
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
 
-    .controls {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-    align-items: center;
-    }
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: center;
+        }
 
-    button {
-    padding: 12px 24px;
-    border: none;
-    background-color: var(--primary);
-    color: white;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 15px;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-    }
+        button {
+            padding: 12px 24px;
+            border: none;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
 
-    button:hover {
-    background-color: var(--primary-dark);
-    transform: translateY(-1px);
-    box-shadow: var(--card-shadow);
-    }
+        button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--card-shadow);
+        }
 
-    button:active {
-    transform: translateY(0);
-    }
+        button:active {
+            transform: translateY(0);
+        }
 
-    #file-input {
-    font-size: 14px;
-    color: #6b7280;
-    }
+        #file-input {
+            display: none;
+        }
 
-    /* Tabs for different views */
-    .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #e5e7eb;
-    padding-bottom: 8px;
-    }
+        .drop-zone {
+            padding: 20px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #64748b;
+            font-size: 14px;
+            margin-right: 12px;
+            flex-grow: 1;
+        }
 
-    .tab {
-    padding: 8px 16px;
-    cursor: pointer;
-    border-radius: 8px;
-    font-weight: 600;
-    color: #6b7280;
-    transition: all 0.2s;
-    }
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+            color: var(--primary-dark);
+        }
 
-    .tab.active {
-    background: var(--primary);
-    color: white;
-    }
+        /* Tabs for different views */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
 
-    /* Results Display */
-    #rendered-view {
-    display: grid;
-    gap: 16px;
-    }
+        .tab {
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
 
-    .formula-card {
-    background: white;
-    padding: 24px;
-    border-radius: 16px;
-    border-left: 6px solid #cbd5e1; /* Default/Text */
-    box-shadow: var(--card-shadow);
-    transition: all 0.2s;
-    position: relative;
-    }
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
 
-    .formula-card.type-formula {
-    border-left-color: var(--primary);
-    }
+        /* Results Display */
+        #rendered-view {
+            display: grid;
+            gap: 16px;
+        }
 
-    .formula-card.type-image {
-    border-left-color: #f59e0b; /* Amber for images */
-    background: #fffbeb;
-    }
+        .formula-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            border-left: 6px solid #cbd5e1;
+            /* Default/Text */
+            box-shadow: var(--card-shadow);
+            transition: all 0.2s;
+            position: relative;
+        }
 
-    .formula-card:hover {
-    transform: translateX(4px);
-    }
+        .formula-card.type-formula {
+            border-left-color: var(--primary);
+        }
 
-    .formula-card .type-label {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #94a3b8;
-    }
+        .formula-card.type-image {
+            border-left-color: #f59e0b;
+            /* Amber for images */
+            background: #fffbeb;
+        }
 
-    .formula-card .content {
-    font-size: 18px;
-    line-height: 1.6;
-    white-space: pre-wrap; /* Support multi-line list blocks */
-    }
+        .formula-card:hover {
+            transform: translateX(4px);
+        }
 
-    #json-console {
-    background: #1e293b;
-    color: #e2e8f0;
-    padding: 20px;
-    border-radius: 16px;
-    max-height: 500px;
-    overflow: auto;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 13px;
-    white-space: pre-wrap;
-    margin: 0;
-    }
+        .formula-card .type-label {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
 
-    #download-btn, #copy-btn {
-    background-color: #10b981;
-    }
+        .formula-card .content {
+            font-size: 18px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            /* Support multi-line list blocks */
+        }
 
-    #download-btn:hover, #copy-btn:hover {
-    background-color: #059669;
-    }
+        #json-console {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 16px;
+            max-height: 500px;
+            overflow: auto;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            margin: 0;
+        }
 
-    #message {
-    margin-top: 16px;
-    font-weight: 500;
-    text-align: center;
-    }
+        #download-btn,
+        #copy-btn {
+            background-color: #10b981;
+        }
+
+        #download-btn:hover,
+        #copy-btn:hover {
+            background-color: #059669;
+        }
+
+        #message {
+            margin-top: 16px;
+            font-weight: 500;
+            text-align: center;
+        }
+    </style>
+
 </head>
 
 <body>
 
     <div class="container">
+
+        <div style="text-align: right; margin-bottom: 20px;">
+            <a href="/images" style="color: var(--primary); font-weight: 600; text-decoration: none;">Go to PDF Image
+                Extractor →</a>
+        </div>
 
         <h2>Text → JSON Converter</h2>
 
@@ -220,7 +253,10 @@
                 <textarea id="text-input" name="text_input"
                     placeholder="Paste your physics notes or text here..."></textarea>
                 <div class="controls">
-                    <input type="file" id="file-input" name="file_input">
+                    <div id="drop-zone" class="drop-zone">
+                        <span id="drop-text">Click or drag & drop a .txt file here</span>
+                        <input type="file" id="file-input" name="file_input" accept=".txt">
+                    </div>
                     <button id="convert-btn" type="submit">
                         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -283,6 +319,57 @@
         const copyBtn = document.getElementById('copy-btn');
         const message = document.getElementById('message');
         const resultsSection = document.getElementById('results-section');
+        const dropZone = document.getElementById('drop-zone');
+        const dropText = document.getElementById('drop-text');
+        const fileInput = document.getElementById('file-input');
+
+        // Drag and Drop Logic
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                dropText.textContent = `Selected: ${fileInput.files[0].name}`;
+            } else {
+                dropText.textContent = "Click or drag & drop a .txt file here";
+            }
+        });
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+        });
+
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.name.endsWith('.txt')) {
+                    fileInput.files = files;
+                    dropText.textContent = `Selected: ${file.name}`;
+                } else {
+                    message.textContent = 'Please drop a .txt file.';
+                    message.style.color = '#ef4444';
+                    fileInput.value = '';
+                    dropText.textContent = "Click or drag & drop a .txt file here";
+                }
+            }
+        }
 
         // Tab switching logic
         document.getElementById('tab-rendered').onclick = () => {
